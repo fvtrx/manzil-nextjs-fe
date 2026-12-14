@@ -25,28 +25,6 @@
     --band-faint-base: var(--ground);
     --band-faint-ink: var(--ink);
     --player-error: #ffb4a8;
-
-    /* shadcn/ui primitives (still used by components/ui) */
-    --background: 30 9% 93%;
-    --foreground: 30 4% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 30 4% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 30 4% 11%;
-    --primary: 341 70% 41%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 30 9% 90%;
-    --secondary-foreground: 30 4% 11%;
-    --muted: 30 6% 87%;
-    --muted-foreground: 30 4% 35%;
-    --accent: 30 9% 90%;
-    --accent-foreground: 30 4% 11%;
-    --destructive: 0 72% 45%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 30 9% 89%;
-    --input: 30 9% 89%;
-    --ring: 341 70% 41%;
-    --radius: 0.75rem;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -68,26 +46,11 @@
         0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -14px rgb(0 0 0 / 0.6);
       --shadow-player:
         0 2px 6px rgb(0 0 0 / 0.3), 0 18px 40px -12px rgb(0 0 0 / 0.7);
-
-      --background: 30 5% 7%;
-      --foreground: 30 14% 93%;
-      --card: 30 6% 11%;
-      --card-foreground: 30 14% 93%;
-      --popover: 30 6% 11%;
-      --popover-foreground: 30 14% 93%;
-      --secondary: 30 5% 16%;
-      --secondary-foreground: 30 14% 93%;
-      --muted: 30 5% 16%;
-      --muted-foreground: 30 5% 64%;
-      --accent: 30 5% 16%;
-      --accent-foreground: 30 14% 93%;
-      --border: 30 5% 16%;
-      --input: 30 5% 16%;
     }
   }
 
   * {
-    @apply border-border;
+    @apply border-line;
   }
 
   html {

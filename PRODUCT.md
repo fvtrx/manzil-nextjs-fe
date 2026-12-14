@@ -25,7 +25,7 @@ A single-purpose, focused Manzil reader in Malay: not a general Quran app. The f
 - Audio auto-advance must stay: when an ayah's recitation ends, the next ayah loads and keeps playing.
 - Verses from the same surah are grouped together (confirmed requirement for the redesign).
 - Previous/next navigation, including swipe on mobile.
-- Stack: Next.js (App Router), React 18, Tailwind 3, Zustand, TanStack Query, shadcn/ui primitives.
+- Stack: Next.js (App Router), React 18, Tailwind 3, Zustand, TanStack Query, lucide-react icons.
 - Single route (`/`); URL stays.
 
 ## Brand Commitments
