@@ -19,18 +19,6 @@ export interface Translation {
   resource_id?: number;
 }
 
-export interface Chapter {
-  id: number;
-  name_simple: string;
-  name_arabic: string;
-  verses_count: number;
-}
-
-export interface Audio {
-  url: string;
-  duration?: number;
-}
-
 export interface AudioState {
   isPlaying: boolean;
   isLoading: boolean;

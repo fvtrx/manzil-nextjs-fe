@@ -1,122 +1,62 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { useVerseStore } from "@/store/verse-store";
-import { getVersesQueryOptions } from "@/query/getVersesQueryOptions";
-import { findGroupIndex, groupBySurah } from "@/lib/surahs";
+import { findGroupIndex } from "@/lib/surahs";
+import { cn } from "@/lib/utils";
+import { useReaderStore } from "@/store/reader-store";
+import { useAudioStore } from "@/store/audio-store";
+import { useManzilVerses } from "@/hooks/useManzilVerses";
+import { useSurahNavigation } from "@/hooks/useSurahNavigation";
 import { useSurahSwipe } from "@/hooks/useSurahSwipe";
 import { useResumePosition } from "@/hooks/useResumePosition";
-import { SurahBands } from "./reader/SurahBands";
+import { useScrollToCurrentAyah } from "@/hooks/useScrollToCurrentAyah";
+import { useKeyboardNavigation } from "@/hooks/useKeyboardNavigation";
+import { ReaderHeader } from "./reader/ReaderHeader";
 import { SurahRail } from "./reader/SurahRail";
 import { SurahGroupCard } from "./reader/SurahGroupCard";
+import { NextSurahButton } from "./reader/NextSurahButton";
 import { PlayerBar } from "./reader/PlayerBar";
 import { ResumeCard } from "./reader/ResumeCard";
 import { ReaderMessage, ReaderSkeleton } from "./reader/ReaderStates";
 import Footer from "./Footer";
-import { ArrowRight } from "lucide-react";
 
-function prefersReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
+/** The Manzil reader: composes data, navigation and playback into one page. */
 export function Main() {
+  const verses = useReaderStore((s) => s.verses);
+  const currentIndex = useReaderStore((s) => s.currentIndex);
+  const goTo = useReaderStore((s) => s.goTo);
+  const next = useReaderStore((s) => s.next);
+  const previous = useReaderStore((s) => s.previous);
+  // Select only the flags Main needs, so playback ticks don't re-render it.
+  const isPlaying = useAudioStore((s) => s.audioState.isPlaying);
+  const isFinished = useAudioStore((s) => s.audioState.isFinished);
+
+  const { isLoading, error, refetch } = useManzilVerses();
   const {
-    currentIndex,
-    verses,
-    setVerses,
-    setCurrentIndex,
-    nextVerse,
-    previousVerse,
-    audioState,
-  } = useVerseStore();
-
-  const {
-    data: versesData,
-    isLoading,
-    error,
-    refetch,
-  } = useQuery(getVersesQueryOptions());
-
-  useEffect(() => {
-    if (versesData) setVerses(versesData);
-  }, [versesData, setVerses]);
-
-  const groups = useMemo(() => groupBySurah(verses), [verses]);
-  const groupIndex = findGroupIndex(groups, currentIndex);
-  const group = groups[groupIndex];
+    groups,
+    groupIndex,
+    group,
+    nextGroup,
+    canNext,
+    canPrevious,
+    goToGroup,
+  } = useSurahNavigation(verses, currentIndex, goTo);
 
   const { savedIndex, dismiss } = useResumePosition(
     currentIndex,
     verses.length,
-    audioState.isFinished,
-  );
-
-  const goToGroup = useCallback(
-    (i: number) => {
-      const target = groups[i];
-      if (target) setCurrentIndex(target.start);
-    },
-    [groups, setCurrentIndex],
+    isFinished,
   );
 
   const swipeRef = useSurahSwipe<HTMLDivElement>({
     enabled: !isLoading && !error && Boolean(group),
-    canNext: groupIndex < groups.length - 1,
-    canPrevious: groupIndex > 0,
+    canNext,
+    canPrevious,
     onNext: () => goToGroup(groupIndex + 1),
     onPrevious: () => goToGroup(groupIndex - 1),
   });
 
-  // Keep the current ayah in view. A new surah scrolls to its opener.
-  const previousGroup = useRef(groupIndex);
-  const hasMounted = useRef(false);
-  useEffect(() => {
-    if (!group) return;
-    if (!hasMounted.current) {
-      hasMounted.current = true;
-      previousGroup.current = groupIndex;
-      return;
-    }
-    const behavior: ScrollBehavior = prefersReducedMotion() ? "auto" : "smooth";
-    const changedGroup = previousGroup.current !== groupIndex;
-    previousGroup.current = groupIndex;
-
-    requestAnimationFrame(() => {
-      const target = changedGroup
-        ? document.getElementById(`surah-${group.chapter}-opener`)
-        : document.getElementById(`ayah-${currentIndex}`);
-      if (!target) return;
-
-      if (changedGroup) {
-        target.scrollIntoView({ behavior, block: "start" });
-        return;
-      }
-      const rect = target.getBoundingClientRect();
-      const headerBottom = 120;
-      const playerTop = window.innerHeight - 110;
-      const outOfView = rect.top < headerBottom || rect.top > playerTop - 80;
-      if (outOfView) target.scrollIntoView({ behavior, block: "start" });
-    });
-  }, [currentIndex, groupIndex, group]);
-
-  // Arrow keys step through ayat
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-      const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA") return;
-      if (e.key === "ArrowRight") {
-        e.preventDefault();
-        nextVerse();
-      } else if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        previousVerse();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [nextVerse, previousVerse]);
+  useScrollToCurrentAyah(currentIndex, groupIndex, group?.chapter);
+  useKeyboardNavigation(next, previous);
 
   if (isLoading) return <ReaderSkeleton />;
 
@@ -146,43 +86,20 @@ export function Main() {
   const savedGroup =
     savedIndex !== null ? groups[findGroupIndex(groups, savedIndex)] : null;
   const showResume =
-    savedIndex !== null &&
-    savedGroup &&
-    currentIndex === 0 &&
-    !audioState.isPlaying;
+    savedIndex !== null && savedGroup && currentIndex === 0 && !isPlaying;
 
   return (
     <div
       className="min-h-[100dvh] bg-ground"
       style={{ ["--surah" as string]: group.color }}
     >
-      <header className="reader-material sticky top-0 z-30">
-        <div className="mx-auto max-w-[1032px] px-4 sm:px-6">
-          <div className="flex h-[var(--header-h)] items-center justify-between gap-4">
-            <p className="flex items-baseline gap-2.5">
-              <span
-                lang="ar"
-                dir="rtl"
-                className="font-quran text-[26px] leading-none text-ink"
-              >
-                منزل
-              </span>
-              <span className="text-[17px] font-extrabold tracking-[-0.01em] text-ink">
-                Manzil
-              </span>
-            </p>
-            <p className="text-[14px] font-medium tabular-nums text-ink-muted">
-              Ayat {currentIndex + 1} / {verses.length}
-            </p>
-          </div>
-          <SurahBands
-            groups={groups}
-            currentGroup={groupIndex}
-            onSelect={goToGroup}
-            className="pb-2 lg:hidden"
-          />
-        </div>
-      </header>
+      <ReaderHeader
+        currentIndex={currentIndex}
+        totalVerses={verses.length}
+        groups={groups}
+        currentGroup={groupIndex}
+        onSelectGroup={goToGroup}
+      />
 
       <div className="mx-auto max-w-[1032px] px-3 sm:px-6 lg:grid lg:grid-cols-[264px_minmax(0,680px)] lg:justify-between">
         <aside className="hidden lg:block">
@@ -208,7 +125,7 @@ export function Main() {
                 ayahNumber={verses[savedIndex].verse.verse_number}
                 surahColor={savedGroup.color}
                 onResume={() => {
-                  setCurrentIndex(savedIndex);
+                  goTo(savedIndex);
                   dismiss();
                 }}
                 onDismiss={dismiss}
@@ -218,10 +135,10 @@ export function Main() {
 
           <div
             ref={swipeRef}
-            className={
-              "touch-pan-y will-change-transform " +
-              (showResume ? "" : "mt-4 sm:mt-6")
-            }
+            className={cn(
+              "touch-pan-y will-change-transform",
+              !showResume && "mt-4 sm:mt-6",
+            )}
           >
             <SurahGroupCard
               key={group.chapter}
@@ -229,27 +146,16 @@ export function Main() {
               groupNumber={groupIndex + 1}
               totalGroups={groups.length}
               currentIndex={currentIndex}
-              isPlaying={audioState.isPlaying}
-              onSelectAyah={setCurrentIndex}
+              isPlaying={isPlaying}
+              onSelectAyah={goTo}
             />
           </div>
 
-          {groupIndex < groups.length - 1 && (
-            <button
-              type="button"
+          {nextGroup && (
+            <NextSurahButton
+              surahName={nextGroup.name}
               onClick={() => goToGroup(groupIndex + 1)}
-              className="press mt-3 flex w-full items-center justify-between rounded-[22px] bg-surface px-5 py-4 text-left shadow-card sm:px-7"
-            >
-              <span className="text-[17px] font-bold text-ink">
-                Seterusnya: {groups[groupIndex + 1].name}
-              </span>
-              <span
-                aria-hidden
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surah text-white"
-              >
-                <ArrowRight className="h-5 w-5" strokeWidth={2.25} />
-              </span>
-            </button>
+            />
           )}
 
           <Footer />

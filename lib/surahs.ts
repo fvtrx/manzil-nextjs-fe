@@ -1,23 +1,5 @@
 import type { VerseData } from "./types";
-
-/**
- * Each surah of the Manzil is treated as its own "jilid" (volume) with a
- * cover colour. Every colour carries white text at WCAG AA (>= 4.5:1).
- */
-export const SURAH_COLORS: Record<number, string> = {
-  1: "#A3195B", // Al-Fatihah
-  2: "#B04A0C", // Al-Baqarah
-  3: "#736400", // Ali Imran
-  23: "#2B7046", // Al-Mukminun
-  37: "#1F5BA6", // As-Saffat
-  59: "#5A3A9C", // Al-Hasyr
-  72: "#0D6E75", // Al-Jinn
-  112: "#8E2E8A", // Al-Ikhlas
-  113: "#B3261E", // Al-Falaq
-  114: "#3B4A5E", // An-Nas
-};
-
-const FALLBACK_COLOR = "#3B4A5E";
+import { getSurahDetails } from "./manzil";
 
 export interface SurahGroup {
   chapter: number;
@@ -61,7 +43,7 @@ export function groupBySurah(verses: VerseData[]): SurahGroup[] {
       chapter,
       name: verse.chapterName,
       arabic: verse.chapterArabic,
-      color: SURAH_COLORS[chapter] ?? FALLBACK_COLOR,
+      color: getSurahDetails(chapter).color,
       start: index,
       verses: [verse],
       rangeLabel: "",

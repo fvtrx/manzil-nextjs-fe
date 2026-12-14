@@ -21,7 +21,7 @@ A single-purpose, focused Manzil reader in Malay: not a general Quran app. The f
 - Data comes from the quran.com API v4 (`NEXT_PUBLIC_QURAN_BASE_URL`): Uthmani text, Malay translation id 134, Alafasy recitation id 7.
 
 ## Capabilities and Constraints
-- Verse set is fixed in `lib/verses-data.ts`: Al-Fatihah 1-7, Al-Baqarah 1-5, 102, 163, 255-257, 284-286, Ali Imran 18, 26-27, Al-Mukminun 115-118, As-Saffat 1-10, Al-Hasyr 21-24, Al-Jinn 1-4, Al-Ikhlas 1-4, Al-Falaq 1-5, An-Nas 1-6.
+- Verse set is fixed in `lib/manzil.ts` (with each surah's names and colour): Al-Fatihah 1-7, Al-Baqarah 1-5, 102, 163, 255-257, 284-286, Ali Imran 18, 26-27, Al-Mukminun 115-118, As-Saffat 1-10, Al-Hasyr 21-24, Al-Jinn 1-4, Al-Ikhlas 1-4, Al-Falaq 1-5, An-Nas 1-6.
 - Audio auto-advance must stay: when an ayah's recitation ends, the next ayah loads and keeps playing.
 - Verses from the same surah are grouped together (confirmed requirement for the redesign).
 - Previous/next navigation, including swipe on mobile.

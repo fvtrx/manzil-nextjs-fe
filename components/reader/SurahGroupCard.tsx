@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { AudioLines } from "lucide-react";
 import type { SurahGroup } from "@/lib/surahs";
-import { cleanTranslationText } from "@/utils/textFormatting";
+import { cleanTranslationText } from "@/lib/format";
 
 interface SurahGroupCardProps {
   group: SurahGroup;

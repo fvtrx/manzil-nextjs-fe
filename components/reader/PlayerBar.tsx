@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import {
   Pause,
   Play,
@@ -12,15 +11,46 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { VerseData } from "@/lib/types";
-import { useVerseStore } from "@/store/verse-store";
-import { useAudioPlayer } from "@/hooks/useAudioPlayer";
-import { formatTime } from "@/utils/textFormatting";
+import { useReaderStore } from "@/store/reader-store";
+import { useAudioStore } from "@/store/audio-store";
+import { useAudioElement } from "@/hooks/useAudioElement";
+import { useAutoAdvance } from "@/hooks/useAutoAdvance";
+import { useMediaSession } from "@/hooks/useMediaSession";
+import {
+  MAIN_BUTTON_LABEL,
+  getPlayerPhase,
+  getProgress,
+  getStatusText,
+  type PlayerPhase,
+} from "./player-phase";
 
 interface PlayerBarProps {
   verse: VerseData;
   currentIndex: number;
   totalVerses: number;
   surahColor: string;
+}
+
+function MainButtonIcon({ phase }: { phase: PlayerPhase }) {
+  switch (phase) {
+    case "error":
+      return <RefreshCw className="h-5 w-5" strokeWidth={2.25} />;
+    case "finished":
+      return <RotateCcw className="h-5 w-5" strokeWidth={2.25} />;
+    case "loading":
+      return (
+        <LoaderCircle
+          className="h-6 w-6 animate-spin motion-reduce:animate-none"
+          strokeWidth={2.25}
+        />
+      );
+    case "playing":
+      return <Pause className="h-6 w-6" fill="currentColor" strokeWidth={0} />;
+    default:
+      return (
+        <Play className="ml-0.5 h-6 w-6" fill="currentColor" strokeWidth={0} />
+      );
+  }
 }
 
 /** Floating recital controls at thumb height. Owns the single <audio>. */
@@ -30,83 +60,37 @@ export function PlayerBar({
   totalVerses,
   surahColor,
 }: PlayerBarProps) {
-  const {
-    nextVerse,
-    previousVerse,
-    toggleAudio,
-    setCurrentIndex,
-    setAudioState,
-    playAudio,
-  } = useVerseStore();
-  const { audioRef, audioState, progress } = useAudioPlayer({
-    verse,
-    currentIndex,
-    totalVerses,
-  });
+  const next = useReaderStore((s) => s.next);
+  const previous = useReaderStore((s) => s.previous);
+  const goTo = useReaderStore((s) => s.goTo);
+  const { audioState, play, pause, toggle, retry } = useAudioStore();
 
-  const { isPlaying, isLoading, hasError, isFinished, currentTime, duration } =
-    audioState;
+  const onEnded = useAutoAdvance();
+  const audioRef = useAudioElement(verse.audioUrl, onEnded);
+
+  const phase = getPlayerPhase(audioState);
   const isFirst = currentIndex === 0;
   const isLast = currentIndex === totalVerses - 1;
   const title = `${verse.chapterName}, ayat ${verse.verse.verse_number}`;
+  const status = getStatusText(phase, audioState, {
+    index: currentIndex,
+    total: totalVerses,
+  });
+  const progress = getProgress(audioState);
 
-  let status: string;
-  if (hasError) status = "Audio gagal dimuatkan. Cuba lagi.";
-  else if (isFinished) status = "Bacaan Manzil selesai.";
-  else if (isLoading && isPlaying) status = "Memuatkan audio…";
-  else if (isPlaying)
-    status = `${formatTime(currentTime)} / ${formatTime(duration)}`;
-  else if (currentTime > 0)
-    status = `Dijeda, ${formatTime(currentTime)} / ${formatTime(duration)}`;
-  else status = `Ayat ${currentIndex + 1} daripada ${totalVerses}`;
-
-  // Lock-screen and headset controls for phones
-  useEffect(() => {
-    if (typeof navigator === "undefined" || !("mediaSession" in navigator))
-      return;
-    const session = navigator.mediaSession;
-    session.metadata = new MediaMetadata({
-      title,
-      artist: "Mishary Rashid Alafasy",
-      album: "Quran Manzil",
-      artwork: [
-        {
-          src: "/android-chrome-512x512.png",
-          sizes: "512x512",
-          type: "image/png",
-        },
-      ],
-    });
-    session.setActionHandler("play", () => toggleAudio());
-    session.setActionHandler("pause", () => toggleAudio());
-    session.setActionHandler("nexttrack", isLast ? null : () => nextVerse());
-    session.setActionHandler(
-      "previoustrack",
-      isFirst ? null : () => previousVerse(),
-    );
-  }, [title, isFirst, isLast, toggleAudio, nextVerse, previousVerse]);
+  useMediaSession({
+    title,
+    onPlay: play,
+    onPause: pause,
+    onNext: isLast ? undefined : next,
+    onPrevious: isFirst ? undefined : previous,
+  });
 
   const onMain = () => {
-    if (hasError) {
-      setAudioState({ hasError: false, isLoading: true });
-      audioRef.current?.load();
-      playAudio();
-      return;
-    }
-    if (isFinished) {
-      setCurrentIndex(0);
-      return;
-    }
-    toggleAudio();
+    if (phase === "error") retry();
+    else if (phase === "finished") goTo(0);
+    else toggle();
   };
-
-  const mainLabel = hasError
-    ? "Cuba lagi"
-    : isFinished
-      ? "Ulang dari awal"
-      : isPlaying
-        ? "Jeda bacaan"
-        : "Mainkan bacaan";
 
   return (
     <div
@@ -121,7 +105,7 @@ export function PlayerBar({
         >
           <button
             type="button"
-            onClick={previousVerse}
+            onClick={previous}
             disabled={isFirst}
             aria-label="Ayat sebelumnya"
             className="press flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-player-ink hover:bg-white/10 disabled:opacity-30"
@@ -132,30 +116,13 @@ export function PlayerBar({
           <button
             type="button"
             onClick={onMain}
-            aria-label={mainLabel}
+            aria-label={MAIN_BUTTON_LABEL[phase]}
             className={cn(
               "press flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-surah text-white",
               "hover:brightness-110",
             )}
           >
-            {hasError ? (
-              <RefreshCw className="h-5 w-5" strokeWidth={2.25} />
-            ) : isFinished ? (
-              <RotateCcw className="h-5 w-5" strokeWidth={2.25} />
-            ) : isLoading && isPlaying ? (
-              <LoaderCircle
-                className="h-6 w-6 animate-spin motion-reduce:animate-none"
-                strokeWidth={2.25}
-              />
-            ) : isPlaying ? (
-              <Pause className="h-6 w-6" fill="currentColor" strokeWidth={0} />
-            ) : (
-              <Play
-                className="ml-0.5 h-6 w-6"
-                fill="currentColor"
-                strokeWidth={0}
-              />
-            )}
+            <MainButtonIcon phase={phase} />
           </button>
 
           <div className="min-w-0 flex-1 px-2">
@@ -166,7 +133,7 @@ export function PlayerBar({
               aria-live="polite"
               className={cn(
                 "mt-0.5 truncate text-[13px] tabular-nums",
-                hasError ? "text-player-error" : "text-player-muted",
+                phase === "error" ? "text-player-error" : "text-player-muted",
               )}
             >
               {status}
@@ -184,7 +151,7 @@ export function PlayerBar({
 
           <button
             type="button"
-            onClick={nextVerse}
+            onClick={next}
             disabled={isLast}
             aria-label="Ayat seterusnya"
             className="press flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-player-ink hover:bg-white/10 disabled:opacity-30"
