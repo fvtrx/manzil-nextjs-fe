@@ -21,6 +21,13 @@ interface VerseStore {
   toggleAudio: () => void;
 }
 
+const RESET_PLAYBACK: Partial<AudioState> = {
+  isPlaying: false,
+  currentTime: 0,
+  hasError: false,
+  isFinished: false,
+};
+
 export const useVerseStore = create<VerseStore>((set, get) => ({
   currentIndex: 0,
   verses: [],
@@ -29,21 +36,29 @@ export const useVerseStore = create<VerseStore>((set, get) => ({
     isLoading: false,
     currentTime: 0,
     duration: 0,
+    hasError: false,
+    isFinished: false,
   },
   audioRef: null,
   autoPlay: true,
 
-  setCurrentIndex: (index) => set({ currentIndex: index }),
+  setCurrentIndex: (index) => {
+    const { currentIndex, verses } = get();
+    if (index === currentIndex || index < 0 || index >= verses.length) return;
+    set((prev) => ({
+      currentIndex: index,
+      audioState: { ...prev.audioState, ...RESET_PLAYBACK },
+    }));
+  },
 
   setVerses: (verses) => set({ verses }),
 
   nextVerse: () => {
     const { currentIndex, verses } = get();
     if (currentIndex < verses.length - 1) {
-      set({ currentIndex: currentIndex + 1 });
-      // Reset audio state when changing verses
       set((prev) => ({
-        audioState: { ...prev.audioState, isPlaying: false, currentTime: 0 },
+        currentIndex: currentIndex + 1,
+        audioState: { ...prev.audioState, ...RESET_PLAYBACK },
       }));
     }
   },
@@ -53,10 +68,9 @@ export const useVerseStore = create<VerseStore>((set, get) => ({
   previousVerse: () => {
     const { currentIndex } = get();
     if (currentIndex > 0) {
-      set({ currentIndex: currentIndex - 1 });
-      // Reset audio state when changing verses
       set((prev) => ({
-        audioState: { ...prev.audioState, isPlaying: false, currentTime: 0 },
+        currentIndex: currentIndex - 1,
+        audioState: { ...prev.audioState, ...RESET_PLAYBACK },
       }));
     }
   },
@@ -70,12 +84,21 @@ export const useVerseStore = create<VerseStore>((set, get) => ({
 
   playAudio: () => {
     const { audioRef } = get();
-    if (audioRef) {
-      audioRef.play();
+    if (!audioRef) return;
+    set((prev) => ({
+      audioState: {
+        ...prev.audioState,
+        isPlaying: true,
+        hasError: false,
+        isFinished: false,
+      },
+    }));
+    // play() rejects when the browser blocks autoplay or the source fails.
+    audioRef.play()?.catch(() => {
       set((prev) => ({
-        audioState: { ...prev.audioState, isPlaying: true },
+        audioState: { ...prev.audioState, isPlaying: false },
       }));
-    }
+    });
   },
 
   pauseAudio: () => {

@@ -4,14 +4,16 @@ import { VerseData } from "@/lib/types";
 
 interface UseAudioPlayerProps {
   verse: VerseData;
-  isActive: boolean;
   currentIndex: number;
   totalVerses: number;
 }
 
+/**
+ * Wires the single <audio> element for the current ayah into the verse store.
+ * When an ayah ends, the recital advances and keeps playing (auto-advance).
+ */
 export function useAudioPlayer({
   verse,
-  isActive,
   currentIndex,
   totalVerses,
 }: UseAudioPlayerProps) {
@@ -25,43 +27,34 @@ export function useAudioPlayer({
     autoPlay,
   } = useVerseStore();
 
-  // Reset audio state when verse changes
+  // Reset timing when the ayah changes
   useEffect(() => {
-    if (isActive) {
-      setAudioState({
-        isPlaying: false,
-        currentTime: 0,
-        duration: 0,
-        isLoading: false,
-      });
-    }
-  }, [verse.audioUrl, isActive, setAudioState]);
+    setAudioState({ currentTime: 0, duration: 0, isLoading: false });
+  }, [verse.audioUrl, setAudioState]);
 
-  // Set audio ref when component becomes active
+  // Register the element for the current ayah
   useEffect(() => {
-    if (isActive && audioRef.current) {
+    if (audioRef.current) {
       setAudioRef(audioRef.current);
       if (audioRef.current.src !== verse.audioUrl) {
         audioRef.current.src = verse.audioUrl;
         audioRef.current.load();
       }
     }
-  }, [isActive, setAudioRef, verse.audioUrl]);
+  }, [setAudioRef, verse.audioUrl]);
 
-  // Handle audio events
+  // Audio events
   useEffect(() => {
     const audio = audioRef.current;
-    if (!audio || !isActive) return;
+    if (!audio) return;
 
     const handleLoadStart = () => setAudioState({ isLoading: true });
-
     const handleCanPlay = () => setAudioState({ isLoading: false });
+    const handleWaiting = () => setAudioState({ isLoading: true });
+    const handlePlaying = () => setAudioState({ isLoading: false });
 
     const handleLoadedMetadata = () => {
-      setAudioState({
-        duration: audio.duration,
-        isLoading: false,
-      });
+      setAudioState({ duration: audio.duration, isLoading: false });
     };
 
     const handleTimeUpdate = () => {
@@ -71,29 +64,34 @@ export function useAudioPlayer({
       });
     };
 
+    // Timers are deliberately not cleared on cleanup: nextVerse() re-runs this
+    // effect, and the follow-up play must still fire for the new ayah.
     const handleEnded = () => {
-      setAudioState({ isPlaying: false, currentTime: 0 });
       const hasNextVerse = currentIndex < totalVerses - 1;
+      setAudioState({ isPlaying: false, currentTime: 0 });
 
-      if (hasNextVerse) {
-        setTimeout(() => {
-          nextVerse();
-          setTimeout(() => {
-            if (autoPlay !== false) {
-              toggleAudio();
-            }
-          }, 300);
-        }, 500);
+      if (!hasNextVerse) {
+        setAudioState({ isFinished: true });
+        return;
       }
+
+      setTimeout(() => {
+        nextVerse();
+        setTimeout(() => {
+          if (autoPlay !== false) toggleAudio();
+        }, 300);
+      }, 500);
     };
 
     const handleError = (e: Event) => {
-      setAudioState({ isLoading: false, isPlaying: false });
+      setAudioState({ isLoading: false, isPlaying: false, hasError: true });
       console.error("Audio failed to load:", verse.audioUrl, e);
     };
 
     audio.addEventListener("loadstart", handleLoadStart);
     audio.addEventListener("canplay", handleCanPlay);
+    audio.addEventListener("waiting", handleWaiting);
+    audio.addEventListener("playing", handlePlaying);
     audio.addEventListener("loadedmetadata", handleLoadedMetadata);
     audio.addEventListener("timeupdate", handleTimeUpdate);
     audio.addEventListener("ended", handleEnded);
@@ -102,6 +100,8 @@ export function useAudioPlayer({
     return () => {
       audio.removeEventListener("loadstart", handleLoadStart);
       audio.removeEventListener("canplay", handleCanPlay);
+      audio.removeEventListener("waiting", handleWaiting);
+      audio.removeEventListener("playing", handlePlaying);
       audio.removeEventListener("loadedmetadata", handleLoadedMetadata);
       audio.removeEventListener("timeupdate", handleTimeUpdate);
       audio.removeEventListener("ended", handleEnded);
@@ -111,32 +111,16 @@ export function useAudioPlayer({
     setAudioState,
     nextVerse,
     verse.audioUrl,
-    isActive,
     toggleAudio,
     currentIndex,
     totalVerses,
     autoPlay,
   ]);
 
-  // Calculate progress percentage
-  const progressPercentage =
+  const progress =
     audioState.duration > 0 && isFinite(audioState.duration)
-      ? (audioState.currentTime / audioState.duration) * 100
+      ? Math.min(1, audioState.currentTime / audioState.duration)
       : 0;
 
-  // Format time helper
-  const formatTime = (time: number) => {
-    if (!time || !isFinite(time)) return "0:00";
-    const minutes = Math.floor(time / 60);
-    const seconds = Math.floor(time % 60);
-    return `${minutes}:${seconds.toString().padStart(2, "0")}`;
-  };
-
-  return {
-    audioRef,
-    audioState,
-    toggleAudio,
-    formatTime,
-    progressPercentage,
-  };
+  return { audioRef, audioState, progress };
 }

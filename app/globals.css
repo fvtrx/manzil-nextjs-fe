@@ -1,130 +1,251 @@
-@import url("https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
-}
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
+    /* Manzil reader tokens: stone ground, white cards, one surah colour */
+    --ground: #efedea;
+    --surface: #ffffff;
+    --ink: #1e1d1b;
+    --ink-muted: #5f5b56;
+    --line: #e7e4e0;
+    --player: #1e1d1b;
+    --player-ink: #f6f4f1;
+    --player-muted: #bab5ae;
+    --player-line: #3a3835;
+    --skeleton: #e2dfdb;
+    --surah: #b3204f;
+    --shadow-card:
+      0 1px 2px rgb(52 40 30 / 0.05), 0 10px 28px -14px rgb(52 40 30 / 0.18);
+    --shadow-player:
+      0 2px 6px rgb(20 16 12 / 0.12), 0 18px 40px -12px rgb(20 16 12 / 0.38);
+    --header-h: 3.5rem;
+    --band-faint-pct: 32%;
+    --band-faint-base: var(--ground);
+    --band-faint-ink: var(--ink);
+    --player-error: #ffb4a8;
+
+    /* shadcn/ui primitives (still used by components/ui) */
+    --background: 30 9% 93%;
+    --foreground: 30 4% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
+    --card-foreground: 30 4% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 158 64% 52%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222.2 84% 4.9%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96%;
-    --accent-foreground: 222.2 84% 4.9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 158 64% 52%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
+    --popover-foreground: 30 4% 11%;
+    --primary: 341 70% 41%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 9% 90%;
+    --secondary-foreground: 30 4% 11%;
+    --muted: 30 6% 87%;
+    --muted-foreground: 30 4% 35%;
+    --accent: 30 9% 90%;
+    --accent-foreground: 30 4% 11%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 9% 89%;
+    --input: 30 9% 89%;
+    --ring: 341 70% 41%;
+    --radius: 0.75rem;
   }
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-  }
-}
 
-@layer base {
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #141312;
+      --surface: #1e1c1a;
+      --ink: #f1eeea;
+      --ink-muted: #aba59e;
+      --line: #2d2a27;
+      --player: #2a2825;
+      --player-ink: #f6f4f1;
+      --player-muted: #aba59e;
+      --player-line: #403d39;
+      --skeleton: #2a2825;
+      --band-faint-pct: 40%;
+      --band-faint-base: #b3ada5;
+      --band-faint-ink: #141312;
+      --shadow-card:
+        0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -14px rgb(0 0 0 / 0.6);
+      --shadow-player:
+        0 2px 6px rgb(0 0 0 / 0.3), 0 18px 40px -12px rgb(0 0 0 / 0.7);
+
+      --background: 30 5% 7%;
+      --foreground: 30 14% 93%;
+      --card: 30 6% 11%;
+      --card-foreground: 30 14% 93%;
+      --popover: 30 6% 11%;
+      --popover-foreground: 30 14% 93%;
+      --secondary: 30 5% 16%;
+      --secondary-foreground: 30 14% 93%;
+      --muted: 30 5% 16%;
+      --muted-foreground: 30 5% 64%;
+      --accent: 30 5% 16%;
+      --accent-foreground: 30 14% 93%;
+      --border: 30 5% 16%;
+      --input: 30 5% 16%;
+    }
+  }
+
   * {
     @apply border-border;
   }
+
+  html {
+    background: var(--ground);
+    color-scheme: light dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    background: var(--ground);
+    color: var(--ink);
     font-feature-settings:
       "rlig" 1,
       "calt" 1;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--surah) 28%, transparent);
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--surah);
+    outline-offset: 2px;
+  }
+
+  html {
+    scrollbar-color: color-mix(in srgb, var(--ink) 22%, transparent) transparent;
   }
 }
 
-/* Custom scrollbar for better aesthetics */
-::-webkit-scrollbar {
-  width: 8px;
-}
+@layer components {
+  /* Uthmani Arabic: shaping and ligatures matter more than anything else */
+  .ayah-arabic {
+    font-family: var(--font-quran), "Amiri Quran", "Amiri", serif;
+    font-feature-settings: "kern", "liga", "clig", "calt";
+    text-rendering: optimizeLegibility;
+    line-height: 2.15;
+    word-spacing: 0.04em;
+  }
 
-::-webkit-scrollbar-track {
-  @apply bg-emerald-50;
-}
+  /* Translucent header material: content scrolls underneath */
+  .reader-material {
+    background: color-mix(in srgb, var(--ground) 80%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+  }
+  .reader-material::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto 0;
+    height: 14px;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--ground) 70%, transparent),
+      transparent
+    );
+  }
 
-::-webkit-scrollbar-thumb {
-  @apply bg-emerald-200 rounded-full;
-}
+  /* Current ayah: tinted from its surah colour, never a side bar */
+  .ayah-row[data-current="true"] {
+    background: color-mix(in srgb, var(--surah) 8%, var(--surface));
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-emerald-300;
-}
+  .ayah-number {
+    border: 2px solid var(--surah);
+    color: var(--ink);
+    transition:
+      background-color 200ms ease-out,
+      color 200ms ease-out,
+      transform 160ms ease-out;
+  }
+  .ayah-row[data-current="true"] .ayah-number {
+    background: var(--surah);
+    color: #fff;
+    animation: ayah-settle 420ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
 
-/* Improve Arabic text rendering */
-.arabic-text {
-  font-family: "Amiri", serif;
-  font-feature-settings: "kern", "liga", "clig", "calt";
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  .group-enter {
+    animation: group-enter 460ms cubic-bezier(0.16, 1, 0.3, 1.04);
+  }
+  [data-swiping="true"] .group-enter {
+    animation: none;
+  }
 
-/* Touch-friendly interactions */
-@media (hover: hover) and (pointer: fine) {
-  .hover\:scale-105:hover {
-    transform: scale(1.05);
+  .press {
+    transition:
+      transform 120ms ease-out,
+      background-color 160ms ease-out,
+      opacity 160ms ease-out;
+  }
+  .press:active:not(:disabled) {
+    transform: scale(0.94);
+  }
+
+  .skeleton {
+    background: var(--skeleton);
+    animation: skeleton-breathe 1.6s ease-in-out infinite;
   }
 }
 
-/* Prevent text selection during swipe gestures */
-.no-select {
-  -webkit-touch-callout: none;
-  -webkit-user-select: none;
-  -khtml-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
+@keyframes ayah-settle {
+  0% {
+    transform: scale(0.86);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes group-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes skeleton-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group-enter,
+  .ayah-row[data-current="true"] .ayah-number,
+  .skeleton {
+    animation: none;
+  }
+  .press:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .reader-material {
+    background: var(--ground);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --ink-muted: var(--ink);
+    --line: color-mix(in srgb, var(--ink) 40%, transparent);
+  }
 }

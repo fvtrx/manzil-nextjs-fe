@@ -36,6 +36,10 @@ export interface AudioState {
   isLoading: boolean;
   currentTime: number;
   duration: number;
+  /** The current ayah's audio failed to load or play. */
+  hasError: boolean;
+  /** The last ayah finished playing: the recital is complete. */
+  isFinished: boolean;
 }
 
 export interface VerseData {

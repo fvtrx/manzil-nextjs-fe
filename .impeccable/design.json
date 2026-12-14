@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T18:41:31+00:00",
+  "title": "Design System: Quran Manzil",
+  "extensions": {
+    "colorMeta": {
+      "volume-al-fatihah": {
+        "role": "primary",
+        "displayName": "Al-Fatihah Magenta",
+        "tonalRamp": [
+          "#1e000b",
+          "#490023",
+          "#79003f",
+          "#a51b5c",
+          "#ce477f",
+          "#f175a3",
+          "#ffadca",
+          "#ffdeee"
+        ],
+        "note": "Volume colour; white text contrast 7.38:1. Active only while its surah is current."
+      },
+      "volume-al-baqarah": {
+        "role": "primary",
+        "displayName": "Al-Baqarah Burnt Orange",
+        "tonalRamp": [
+          "#1c0300",
+          "#450e00",
+          "#731e00",
+          "#9d3900",
+          "#c65e28",
+          "#e8875b",
+          "#fdb899",
+          "#ffe4d2"
+        ],
+        "note": "Volume colour; white text contrast 5.48:1. Active only while its surah is current."
+      },
+      "volume-ali-imran": {
+        "role": "primary",
+        "displayName": "Ali Imran Ochre Olive",
+        "tonalRamp": [
+          "#0f0b00",
+          "#2c2400",
+          "#4c3f00",
+          "#6d5e00",
+          "#90812d",
+          "#b3a65e",
+          "#d5cc9c",
+          "#f4efd4"
+        ],
+        "note": "Volume colour; white text contrast 5.91:1. Active only while its surah is current."
+      },
+      "volume-al-mukminun": {
+        "role": "primary",
+        "displayName": "Al-Mukminun Green",
+        "tonalRamp": [
+          "#010f05",
+          "#052c16",
+          "#0e4c2a",
+          "#286d43",
+          "#4d9165",
+          "#78b58c",
+          "#add7b9",
+          "#def6e4"
+        ],
+        "note": "Volume colour; white text contrast 5.98:1. Active only while its surah is current."
+      },
+      "volume-as-saffat": {
+        "role": "primary",
+        "displayName": "As-Saffat Blue",
+        "tonalRamp": [
+          "#010b1f",
+          "#03234b",
+          "#083e7c",
+          "#215da8",
+          "#4581cf",
+          "#70a7f0",
+          "#a7cdff",
+          "#daf1ff"
+        ],
+        "note": "Volume colour; white text contrast 6.76:1. Active only while its surah is current."
+      },
+      "volume-al-hasyr": {
+        "role": "primary",
+        "displayName": "Al-Hasyr Violet",
+        "tonalRamp": [
+          "#0d051f",
+          "#28164c",
+          "#462b7d",
+          "#6546a9",
+          "#876ad1",
+          "#aa92f1",
+          "#cebfff",
+          "#f0e8ff"
+        ],
+        "note": "Volume colour; white text contrast 8.33:1. Active only while its surah is current."
+      },
+      "volume-al-jinn": {
+        "role": "primary",
+        "displayName": "Al-Jinn Teal",
+        "tonalRamp": [
+          "#000f10",
+          "#002b2f",
+          "#004a50",
+          "#046b72",
+          "#3a8e95",
+          "#6bb2b9",
+          "#a5d5d9",
+          "#d9f5f7"
+        ],
+        "note": "Volume colour; white text contrast 5.99:1. Active only while its surah is current."
+      },
+      "volume-al-ikhlas": {
+        "role": "primary",
+        "displayName": "Al-Ikhlas Plum",
+        "tonalRamp": [
+          "#180217",
+          "#3d083b",
+          "#671464",
+          "#8e2e8a",
+          "#b554b0",
+          "#d87fd2",
+          "#f1b2eb",
+          "#ffe1ff"
+        ],
+        "note": "Volume colour; white text contrast 7.22:1. Active only while its surah is current."
+      },
+      "volume-al-falaq": {
+        "role": "primary",
+        "displayName": "Al-Falaq Red",
+        "tonalRamp": [
+          "#1f0000",
+          "#4c0000",
+          "#7e0000",
+          "#ac1d17",
+          "#d64a3d",
+          "#f97869",
+          "#ffafa2",
+          "#ffdfd7"
+        ],
+        "note": "Volume colour; white text contrast 6.54:1. Active only while its surah is current."
+      },
+      "volume-an-nas": {
+        "role": "primary",
+        "displayName": "An-Nas Slate",
+        "tonalRamp": [
+          "#080b11",
+          "#1c2530",
+          "#344152",
+          "#4f5f74",
+          "#718298",
+          "#97a6bb",
+          "#c1ccda",
+          "#e9eff8"
+        ],
+        "note": "Volume colour; white text contrast 9.02:1. Active only while its surah is current."
+      },
+      "surah-default": {
+        "role": "primary",
+        "displayName": "Surah Default Crimson",
+        "tonalRamp": [
+          "#1f0006",
+          "#4b0019",
+          "#7d002e",
+          "#aa1348",
+          "#d4446a",
+          "#f7738f",
+          "#ffacbb",
+          "#ffdde5"
+        ],
+        "note": "Root fallback for --surah before data loads; not a volume."
+      },
+      "stone-ground": {
+        "role": "neutral",
+        "displayName": "Stone Ground",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252422",
+          "#413f3d",
+          "#5f5d5b",
+          "#82807d",
+          "#a6a4a2",
+          "#cbcac8",
+          "#efeeed"
+        ],
+        "darkModeToken": "night-ground"
+      },
+      "card-white": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ],
+        "darkModeToken": "night-card"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252423",
+          "#41403e",
+          "#5f5d5b",
+          "#81807d",
+          "#a6a4a2",
+          "#cbcac9",
+          "#efeeed"
+        ],
+        "darkModeToken": "night-ink"
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262421",
+          "#423f3b",
+          "#615d58",
+          "#847f7a",
+          "#a8a49f",
+          "#cdcac6",
+          "#f0eeec"
+        ],
+        "darkModeToken": "night-ink-muted"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#252422",
+          "#413f3d",
+          "#605d5a",
+          "#82807c",
+          "#a7a4a1",
+          "#cccac8",
+          "#efeeed"
+        ],
+        "darkModeToken": "night-hairline"
+      },
+      "skeleton": {
+        "role": "neutral",
+        "displayName": "Skeleton",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#252422",
+          "#413f3d",
+          "#605d5a",
+          "#82807c",
+          "#a7a4a1",
+          "#cccac8",
+          "#efeeed"
+        ],
+        "darkModeToken": "night-player"
+      },
+      "player-charcoal": {
+        "role": "neutral",
+        "displayName": "Player Charcoal",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252423",
+          "#41403e",
+          "#5f5d5b",
+          "#81807d",
+          "#a6a4a2",
+          "#cbcac9",
+          "#efeeed"
+        ],
+        "darkModeToken": "night-player"
+      },
+      "player-ink": {
+        "role": "neutral",
+        "displayName": "Player Ink",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252422",
+          "#413f3d",
+          "#5f5d5b",
+          "#82807d",
+          "#a6a4a2",
+          "#cbcac8",
+          "#efeeed"
+        ]
+      },
+      "player-muted": {
+        "role": "neutral",
+        "displayName": "Player Muted",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262420",
+          "#433f3a",
+          "#615d57",
+          "#847f79",
+          "#a8a49e",
+          "#cdcac6",
+          "#f0eeeb"
+        ],
+        "darkModeToken": "night-ink-muted"
+      },
+      "player-line": {
+        "role": "neutral",
+        "displayName": "Player Line",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#252422",
+          "#413f3d",
+          "#5f5d5a",
+          "#82807c",
+          "#a6a4a1",
+          "#cccac8",
+          "#efeeed"
+        ],
+        "darkModeToken": "night-player-line"
+      },
+      "player-error": {
+        "role": "neutral",
+        "displayName": "Player Error Coral",
+        "tonalRamp": [
+          "#160604",
+          "#3b1814",
+          "#632e27",
+          "#89483f",
+          "#af6b61",
+          "#d29287",
+          "#edbeb6",
+          "#ffe7e2"
+        ]
+      },
+      "night-ground": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "mode": "dark (prefers-color-scheme)"
+      },
+      "night-card": {
+        "role": "neutral",
+        "displayName": "Night Card",
+        "mode": "dark (prefers-color-scheme)"
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "mode": "dark (prefers-color-scheme)"
+      },
+      "night-ink-muted": {
+        "role": "neutral",
+        "displayName": "Night Muted Ink",
+        "mode": "dark (prefers-color-scheme)"
+      },
+      "night-hairline": {
+        "role": "neutral",
+        "displayName": "Night Hairline",
+        "mode": "dark (prefers-color-scheme)"
+      },
+      "night-player": {
+        "role": "neutral",
+        "displayName": "Night Player",
+        "mode": "dark (prefers-color-scheme)"
+      },
+      "night-player-line": {
+        "role": "neutral",
+        "displayName": "Night Player Line",
+        "mode": "dark (prefers-color-scheme)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Surah Malay name on its coloured cover; 32px, 40px from 640px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Error and empty state titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Player label, card headings, rail names, next-surah link (15-17px)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Malay translation in muted ink, 16px (17px from 640px), max 65ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Ayah numbers, counters, ranges, player status; tabular figures."
+      },
+      "ayah-arabic": {
+        "displayName": "Ayah Arabic",
+        "purpose": "Uthmani ayah text, 28px (34px from 640px), right-aligned, ligatures on."
+      },
+      "surah-arabic": {
+        "displayName": "Surah Arabic",
+        "purpose": "Surah Arabic name on the cover (30/36px), rail (18px), wordmark (26px)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-rest",
+        "value": "0 1px 2px rgb(52 40 30 / 0.05), 0 10px 28px -14px rgb(52 40 30 / 0.18)",
+        "darkValue": "0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -14px rgb(0 0 0 / 0.6)",
+        "purpose": "Every card and the current rail item."
+      },
+      {
+        "name": "player-float",
+        "value": "0 2px 6px rgb(20 16 12 / 0.12), 0 18px 40px -12px rgb(20 16 12 / 0.38)",
+        "darkValue": "0 2px 6px rgb(0 0 0 / 0.3), 0 18px 40px -12px rgb(0 0 0 / 0.7)",
+        "purpose": "The floating player pill only."
+      }
+    ],
+    "materials": [
+      {
+        "name": "reader-header",
+        "value": "background: color-mix(in srgb, var(--ground) 80%, transparent); backdrop-filter: blur(18px) saturate(160%)",
+        "fallback": "prefers-reduced-transparency: solid var(--ground), no blur",
+        "purpose": "Sticky header; 14px gradient fade beneath."
+      }
+    ],
+    "colorMixes": [
+      {
+        "name": "band-faint",
+        "value": "color-mix(in srgb, <volume> var(--band-faint-pct), var(--band-faint-base))",
+        "light": "32% into #efedea",
+        "dark": "40% into #b3ada5",
+        "purpose": "Upcoming surahs in bands and rail."
+      },
+      {
+        "name": "ayah-current-tint",
+        "value": "color-mix(in srgb, var(--surah) 8%, var(--surface))",
+        "purpose": "Current ayah row background."
+      },
+      {
+        "name": "selection",
+        "value": "color-mix(in srgb, var(--surah) 28%, transparent)",
+        "purpose": "Text selection."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "transform 120ms ease-out; scale(0.94) on :active",
+        "purpose": "Every pressable control."
+      },
+      {
+        "name": "group-enter",
+        "value": "460ms cubic-bezier(0.16, 1, 0.3, 1.04); opacity 0 + translateY(14px) to rest",
+        "purpose": "Card entrance; suppressed while swiping."
+      },
+      {
+        "name": "ayah-settle",
+        "value": "420ms cubic-bezier(0.2, 0.9, 0.3, 1); scale 0.86 -> 1.08 -> 1",
+        "purpose": "Current ayah number disc fills."
+      },
+      {
+        "name": "band-grow",
+        "value": "flex-grow 500ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Current band widens to 3.5x."
+      },
+      {
+        "name": "swipe-exit",
+        "value": "transform 220ms cubic-bezier(0.4, 0, 1, 1)",
+        "purpose": "Committed swipe: card leaves."
+      },
+      {
+        "name": "swipe-settle",
+        "value": "transform 420ms cubic-bezier(0.2, 0.9, 0.25, 1.04)",
+        "purpose": "Next card enters from 60% opposite side; also snap-back."
+      },
+      {
+        "name": "swipe-physics",
+        "value": "direction lock 10px (x > 1.2y); projection decelerationRate 0.998; commit at 40% width; rubber-band constant 0.55",
+        "purpose": "Touch swipe between surahs."
+      },
+      {
+        "name": "skeleton-breathe",
+        "value": "1.6s ease-in-out infinite; opacity 1 -> 0.55",
+        "purpose": "Loading placeholders."
+      },
+      {
+        "name": "progress",
+        "value": "transform 200ms linear (scaleX)",
+        "purpose": "Player progress fill."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all of the above disabled; swipe commits without translation; scroll jumps",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px",
+        "purpose": "Wider gutters, larger display and Arabic."
+      },
+      {
+        "name": "lg",
+        "value": "1024px",
+        "purpose": "264px rail + 680px column; bands hidden."
+      }
+    ],
+    "layout": {
+      "container": "1032px",
+      "readingColumn": "680px",
+      "rail": "264px",
+      "headerHeight": "3.5rem",
+      "footerBottomClearance": "144px",
+      "playerMaxWidth": "560px"
+    },
+    "contrastMode": "prefers-contrast: more sets muted ink to ink and hairline to 40% ink."
+  },
+  "components": [
+    {
+      "name": "Surah Group Card",
+      "kind": "card",
+      "refersTo": "card-surah-group",
+      "description": "One surah as one volume: coloured cover, then its ayat separated by hairlines; the current ayah is tinted.",
+      "html": "<section class=\"ds-volume\" style=\"--surah:#1F5BA6\"><header class=\"ds-volume-cover\"><h2>As-Saffat</h2><p class=\"ds-volume-ar\" lang=\"ar\" dir=\"rtl\">الصافات</p><p class=\"ds-volume-meta\">Ayat 1-10 · surah 5 daripada 10</p></header><ol class=\"ds-volume-rows\"><li class=\"ds-ayah\" data-current=\"true\"><button class=\"ds-ayah-num\">1</button><p class=\"ds-ayah-ar\" lang=\"ar\" dir=\"rtl\">وَٱلصَّٰٓفَّٰتِ صَفًّا</p><p class=\"ds-ayah-tr\">Demi makhluk-makhluk yang berbaris bersaf-saf.</p></li><li class=\"ds-ayah\"><button class=\"ds-ayah-num\">2</button><p class=\"ds-ayah-ar\" lang=\"ar\" dir=\"rtl\">فَٱلزَّٰجِرَٰتِ زَجْرًا</p><p class=\"ds-ayah-tr\">Serta makhluk-makhluk yang melarang dengan sebenar-benar larangan.</p></li></ol></section>",
+      "css": ".ds-volume{font-family: 'Hanken Grotesk', system-ui, sans-serif;background:var(--surface,#fff);color:var(--ink,#1e1d1b);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-card,0 1px 2px rgb(52 40 30/.05),0 10px 28px -14px rgb(52 40 30/.18));max-width:680px}.ds-volume-cover{position:relative;background:var(--surah);color:#fff;padding:20px}.ds-volume-cover h2{margin:0;padding-right:112px;font-size:32px;font-weight:800;line-height:1.05;letter-spacing:-.03em}.ds-volume-ar{position:absolute;right:20px;top:16px;margin:0;font-family:'Amiri Quran','Amiri',serif;font-size:30px;line-height:1.6}.ds-volume-meta{margin:8px 0 0;font-size:14px;font-weight:500;color:rgb(255 255 255/.9)}.ds-volume-rows{list-style:none;margin:0;padding:0}.ds-ayah{padding:16px 20px 24px;border-top:1px solid var(--line,#e7e4e0);cursor:pointer;transition:background-color .3s}.ds-ayah:first-child{border-top:0}.ds-ayah[data-current=true]{background:color-mix(in srgb,var(--surah) 8%,var(--surface,#fff))}.ds-ayah-num{display:inline-flex;align-items:center;justify-content:center;height:36px;min-width:36px;padding:0 6px;border-radius:9999px;border:2px solid var(--surah);background:transparent;color:var(--ink,#1e1d1b);font:700 13px/1 'Hanken Grotesk',sans-serif;font-variant-numeric:tabular-nums;transition:background-color .2s ease-out,color .2s ease-out,transform .16s ease-out}.ds-ayah[data-current=true] .ds-ayah-num{background:var(--surah);color:#fff}.ds-ayah-num:active{transform:scale(.94)}.ds-ayah-num:focus-visible{outline:2px solid var(--surah);outline-offset:2px}.ds-ayah-ar{margin:8px 0 0;text-align:right;font-family:'Amiri Quran','Amiri',serif;font-size:28px;line-height:2.15;word-spacing:.04em;font-feature-settings:'kern','liga','clig','calt'}.ds-ayah-tr{margin:12px 0 0;max-width:65ch;font-size:16px;line-height:1.65;color:var(--ink-muted,#5f5b56)}"
+    },
+    {
+      "name": "Player Pill",
+      "kind": "custom",
+      "refersTo": "player-pill",
+      "description": "Dark floating recital control at thumb height; play button and progress in the volume colour.",
+      "html": "<div class=\"ds-player\" style=\"--surah:#A3195B\" role=\"region\" aria-label=\"Kawalan bacaan\"><button class=\"ds-player-step\" aria-label=\"Ayat sebelumnya\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"19 20 9 12 19 4 19 20\"/><line x1=\"5\" x2=\"5\" y1=\"19\" y2=\"5\"/></svg></button><button class=\"ds-player-play\" aria-label=\"Mainkan bacaan\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><polygon points=\"7 4 20 12 7 20 7 4\"/></svg></button><div class=\"ds-player-info\"><p class=\"ds-player-title\">Al-Fatihah, ayat 3</p><p class=\"ds-player-status\">0:04 / 0:09</p><div class=\"ds-player-track\"><div class=\"ds-player-fill\" style=\"transform:scaleX(.45)\"></div></div></div><button class=\"ds-player-step\" aria-label=\"Ayat seterusnya\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"5 4 15 12 5 20 5 4\"/><line x1=\"19\" x2=\"19\" y1=\"5\" y2=\"19\"/></svg></button></div>",
+      "css": ".ds-player{font-family: 'Hanken Grotesk', system-ui, sans-serif;display:flex;align-items:center;gap:6px;max-width:560px;padding:8px;border-radius:28px;background:var(--player,#1e1d1b);color:var(--player-ink,#f6f4f1);box-shadow:var(--shadow-player,0 2px 6px rgb(20 16 12/.12),0 18px 40px -12px rgb(20 16 12/.38))}.ds-player-step{display:flex;align-items:center;justify-content:center;width:48px;height:48px;flex-shrink:0;border:0;border-radius:9999px;background:transparent;color:inherit;cursor:pointer;transition:transform .12s ease-out,background-color .16s ease-out}.ds-player-step:hover{background:rgb(255 255 255/.1)}.ds-player-step:disabled{opacity:.3}.ds-player-play{display:flex;align-items:center;justify-content:center;width:52px;height:52px;flex-shrink:0;border:0;border-radius:9999px;background:var(--surah);color:#fff;cursor:pointer;transition:transform .12s ease-out,filter .16s}.ds-player-play:hover{filter:brightness(1.1)}.ds-player-step:active:not(:disabled),.ds-player-play:active{transform:scale(.94)}.ds-player button:focus-visible{outline:2px solid var(--surah);outline-offset:2px}.ds-player-info{flex:1;min-width:0;padding:0 8px}.ds-player-title{margin:0;font-size:15px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ds-player-status{margin:2px 0 0;font-size:13px;color:var(--player-muted,#bab5ae);font-variant-numeric:tabular-nums}.ds-player-track{margin-top:8px;height:3px;border-radius:9999px;overflow:hidden;background:var(--player-line,#3a3835)}.ds-player-fill{height:100%;border-radius:9999px;background:var(--surah);transform-origin:left;transition:transform .2s linear}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action button, filled with the active volume colour.",
+      "html": "<button class=\"ds-btn-primary\" style=\"--surah:#2B7046\">Sambung</button>",
+      "css": ".ds-btn-primary{font-family: 'Hanken Grotesk', system-ui, sans-serif;padding:12px 20px;border:0;border-radius:16px;background:var(--surah);color:#fff;font-size:15px;font-weight:700;cursor:pointer;transition:transform .12s ease-out,filter .16s ease-out}.ds-btn-primary:hover{filter:brightness(1.1)}.ds-btn-primary:active{transform:scale(.94)}.ds-btn-primary:focus-visible{outline:2px solid var(--surah);outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary choice beside a primary button; muted ink, no fill.",
+      "html": "<button class=\"ds-btn-ghost\" style=\"--surah:#2B7046\">Mula dari awal</button>",
+      "css": ".ds-btn-ghost{font-family: 'Hanken Grotesk', system-ui, sans-serif;padding:10px 12px;border:0;border-radius:16px;background:transparent;color:var(--ink-muted,#5f5b56);font-size:14px;font-weight:600;cursor:pointer;transition:transform .12s ease-out,color .16s}.ds-btn-ghost:hover{color:var(--ink,#1e1d1b)}.ds-btn-ghost:active{transform:scale(.94)}.ds-btn-ghost:focus-visible{outline:2px solid var(--surah);outline-offset:2px}"
+    },
+    {
+      "name": "Surah Bands",
+      "kind": "nav",
+      "refersTo": "surah-band",
+      "description": "Mobile wayfinding: ten volume colours in one row; current wide, passed solid, upcoming faint.",
+      "html": "<nav class=\"ds-bands\" aria-label=\"Senarai surah\"><ol><li style=\"flex-grow:1\"><button aria-label=\"Al-Fatihah\"><span style=\"background:#A3195B\"></span></button></li><li style=\"flex-grow:1\"><button aria-label=\"Al-Baqarah\"><span style=\"background:#B04A0C\"></span></button></li><li style=\"flex-grow:3.5\"><button aria-current=\"true\" aria-label=\"Ali Imran\"><span style=\"background:#736400\"></span></button></li><li style=\"flex-grow:1\"><button aria-label=\"Al-Mukminun\"><span style=\"background:color-mix(in srgb,#2B7046 32%,#efedea)\"></span></button></li><li style=\"flex-grow:1\"><button aria-label=\"As-Saffat\"><span style=\"background:color-mix(in srgb,#1F5BA6 32%,#efedea)\"></span></button></li><li style=\"flex-grow:1\"><button aria-label=\"Al-Hasyr\"><span style=\"background:color-mix(in srgb,#5A3A9C 32%,#efedea)\"></span></button></li><li style=\"flex-grow:1\"><button aria-label=\"Al-Jinn\"><span style=\"background:color-mix(in srgb,#0D6E75 32%,#efedea)\"></span></button></li><li style=\"flex-grow:1\"><button aria-label=\"Al-Ikhlas\"><span style=\"background:color-mix(in srgb,#8E2E8A 32%,#efedea)\"></span></button></li><li style=\"flex-grow:1\"><button aria-label=\"Al-Falaq\"><span style=\"background:color-mix(in srgb,#B3261E 32%,#efedea)\"></span></button></li><li style=\"flex-grow:1\"><button aria-label=\"An-Nas\"><span style=\"background:color-mix(in srgb,#3B4A5E 32%,#efedea)\"></span></button></li></ol></nav>",
+      "css": ".ds-bands{max-width:680px;padding:0 0 8px}.ds-bands ol{display:flex;gap:4px;margin:0;padding:0;list-style:none}.ds-bands li{flex-basis:0;min-width:0;transition:flex-grow .5s cubic-bezier(.16,1,.3,1)}.ds-bands button{display:flex;align-items:center;width:100%;height:28px;padding:0;border:0;border-radius:9999px;background:transparent;cursor:pointer}.ds-bands button:focus-visible{outline:2px solid #736400;outline-offset:2px}.ds-bands span{display:block;width:100%;height:8px;border-radius:9999px;transition:filter .3s}.ds-bands button:hover span{filter:brightness(1.1)}"
+    },
+    {
+      "name": "Surah Rail",
+      "kind": "nav",
+      "refersTo": "rail-item-current",
+      "description": "Desktop wayfinding: numbered volume chips with Malay and Arabic names; current row lifts as a card.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Senarai surah\"><ol><li><button><span class=\"ds-rail-chip\" style=\"background:#A3195B;color:#fff\">1</span><span class=\"ds-rail-text\"><span class=\"ds-rail-name\">Al-Fatihah</span><span class=\"ds-rail-range\">Ayat 1-7</span></span><span class=\"ds-rail-ar\" lang=\"ar\" dir=\"rtl\">الفاتحة</span></button></li><li><button aria-current=\"true\"><span class=\"ds-rail-chip\" style=\"background:#B04A0C;color:#fff\">2</span><span class=\"ds-rail-text\"><span class=\"ds-rail-name\">Al-Baqarah</span><span class=\"ds-rail-range\">Ayat 1-5, 102, 163</span></span><span class=\"ds-rail-ar\" lang=\"ar\" dir=\"rtl\">البقرة</span></button></li><li><button><span class=\"ds-rail-chip\" style=\"background:color-mix(in srgb,#736400 32%,#efedea)\">3</span><span class=\"ds-rail-text\"><span class=\"ds-rail-name\">Ali Imran</span><span class=\"ds-rail-range\">Ayat 18, 26-27</span></span><span class=\"ds-rail-ar\" lang=\"ar\" dir=\"rtl\">آل عمران</span></button></li></ol></nav>",
+      "css": ".ds-rail{font-family: 'Hanken Grotesk', system-ui, sans-serif;width:264px;background:var(--ground,#efedea);padding:8px}.ds-rail ol{margin:0;padding:0;list-style:none;display:grid;gap:4px}.ds-rail button{display:flex;align-items:flex-start;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:16px;background:transparent;text-align:left;cursor:pointer;color:var(--ink,#1e1d1b);transition:transform .12s ease-out,background-color .16s ease-out}.ds-rail button:hover{background:color-mix(in srgb,var(--surface,#fff) 60%,transparent)}.ds-rail button[aria-current=true]{background:var(--surface,#fff);box-shadow:var(--shadow-card,0 1px 2px rgb(52 40 30/.05),0 10px 28px -14px rgb(52 40 30/.18))}.ds-rail button:active{transform:scale(.94)}.ds-rail button:focus-visible{outline:2px solid #B04A0C;outline-offset:2px}.ds-rail-chip{display:flex;align-items:center;justify-content:center;width:36px;height:36px;flex-shrink:0;border-radius:10px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink,#1e1d1b)}.ds-rail-text{flex:1;min-width:0}.ds-rail-name{display:block;font-size:15px;font-weight:500;line-height:1.25}.ds-rail button[aria-current=true] .ds-rail-name{font-weight:700}.ds-rail-range{display:block;margin-top:2px;font-size:13px;line-height:1.375;color:var(--ink-muted,#5f5b56)}.ds-rail-ar{margin-top:4px;flex-shrink:0;font-family:'Amiri Quran','Amiri',serif;font-size:18px;line-height:1;color:var(--ink-muted,#5f5b56)}"
+    },
+    {
+      "name": "Next Surah Card",
+      "kind": "card",
+      "refersTo": "next-surah-card",
+      "description": "Full-width link to the next volume with an arrow disc in the current volume colour.",
+      "html": "<button class=\"ds-next\" style=\"--surah:#0D6E75\"><span class=\"ds-next-label\">Seterusnya: Al-Ikhlas</span><span class=\"ds-next-disc\" aria-hidden=\"true\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span></button>",
+      "css": ".ds-next{font-family: 'Hanken Grotesk', system-ui, sans-serif;display:flex;align-items:center;justify-content:space-between;width:100%;max-width:680px;padding:16px 20px;border:0;border-radius:22px;background:var(--surface,#fff);color:var(--ink,#1e1d1b);text-align:left;cursor:pointer;box-shadow:var(--shadow-card,0 1px 2px rgb(52 40 30/.05),0 10px 28px -14px rgb(52 40 30/.18));transition:transform .12s ease-out}.ds-next:active{transform:scale(.94)}.ds-next:focus-visible{outline:2px solid var(--surah);outline-offset:2px}.ds-next-label{font-size:17px;font-weight:700}.ds-next-disc{display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex-shrink:0;border-radius:9999px;background:var(--surah);color:#fff}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Ten Coloured Volumes",
+    "overview": "The Manzil is shown as a shelf of ten volumes. Each surah is one rounded white card with a solid cover in that surah's colour, followed by every ayah of the surah in order. The page around it is warm stone. Text is near-black ink. Only one thing carries saturated colour at a time: the volume being read. Its colour fills the cover, the play button, the current ayah's number, the progress line and the focus ring. When the reciter moves to the next surah, the whole screen changes colour with it.\n\nThe system is calm and dense enough for a phone. Large Uthmani Arabic sits above Malay translation in a single column. A dark pill-shaped player floats at thumb height and carries the recital. Desktop keeps the same column and adds a rail of the ten surahs on the left. There is no ornament: no arabesques, no gold, no emerald. The colour of each volume is the only decoration.\n\nDepth is soft and physical. Cards rest on the ground with a low, warm, diffuse shadow. The player sits higher with a deeper shadow. The sticky header is a frosted material that content scrolls under. Motion is short, settles quickly and is always fully replaced when reduced motion is requested.",
+    "keyCharacteristics": [
+      "One volume colour on screen at a time, carried by a single `--surah` variable.",
+      "Stone ground, white cards at 22px radius, warm near-black ink; charcoal versions of each at night.",
+      "Hanken Grotesk for every Latin word, Amiri Quran for every Arabic word.",
+      "A dark floating player pill is the one control surface.",
+      "Wayfinding is the colour row itself: ten bands on mobile, a numbered rail on desktop."
+    ],
+    "rules": [
+      {
+        "name": "The One Volume Rule",
+        "body": "The current surah's colour is the only saturated colour on screen and the only colour for actions. Never introduce a separate brand accent, and never show two volume colours at full strength except in the wayfinding row, where they stand for the surahs themselves, and on the resume card, whose button wears the colour of the surah it returns to.",
+        "section": "colors"
+      },
+      {
+        "name": "The Faint Band Rule",
+        "body": "In the band row and the desktop rail, a surah not yet reached is shown faded: the volume colour mixed into a base with `color-mix(in srgb, <volume> var(--band-faint-pct), var(--band-faint-base))`. Light mode uses 32% mixed into stone ground. Dark mode uses 40% mixed into a light stone (#b3ada5) with dark ink (#141312) numerals, so faint bands stay visible on charcoal and every faint tile keeps at least 4.5:1. Surahs already recited and the current one are shown solid.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tint, Not Bar Rule",
+        "body": "The current ayah row is marked by tinting its whole background (8% volume colour mixed into the card) and filling its number disc. Do not use a coloured side stripe.",
+        "section": "colors"
+      },
+      {
+        "name": "The Arabic Leads Rule",
+        "body": "Arabic is always larger than any Latin text near it, in Amiri Quran with ligatures on and line height of at least 2. Always mark it `lang=\"ar\" dir=\"rtl\"`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Numbers Align Rule",
+        "body": "Every counter, ayah number and time uses tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Heights Rule",
+        "body": "There are only two lifts: cards at rest, and the player floating above. Do not add a third.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** set `--surah` once at the root of a surface and let every action read from it.",
+      "**Do** use white text on all ten volume colours; all ten were picked to pass AA with white.",
+      "**Do** keep cards at 22px radius on stone ground with the rest shadow, and keep the player as the only element with the float shadow.",
+      "**Do** set Arabic in Amiri Quran, larger than the Latin around it, with line height of at least 2.",
+      "**Do** give every motion a reduced-motion version and give the header material a solid fallback.",
+      "**Do** keep a 144px bottom margin (or more) so the floating player never covers the last text."
+    ],
+    "donts": [
+      "**Don't** introduce a fixed brand accent, emerald-and-gold styling or arabesque ornament; the active volume colour is the only accent.",
+      "**Don't** mark the current ayah with a coloured side bar; tint the row and fill its number.",
+      "**Don't** show two volume colours at full strength outside the wayfinding row and the resume card.",
+      "**Don't** add borders around cards; use the hairline only between ayah rows.",
+      "**Don't** put coloured text on the stone ground or cards; colour is for fills, rings and icons, with white text on top."
+    ]
+  }
+}

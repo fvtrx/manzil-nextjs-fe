@@ -2,21 +2,14 @@
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
-import Footer from "@/components/Footer";
 import dynamic from "next/dynamic";
+import { ReaderSkeleton } from "@/components/reader/ReaderStates";
 
 const Main = dynamic(
   () => import("@/components/Main").then((mod) => ({ default: mod.Main })),
   {
     ssr: false,
-    loading: () => (
-      <div className="min-h-screen bg-gradient-to-br from-emerald-50 to-amber-50 pt-24 pb-8 px-4 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600 mx-auto mb-4" />
-          <p className="text-emerald-600">Loading...</p>
-        </div>
-      </div>
-    ),
+    loading: () => <ReaderSkeleton />,
   },
 );
 
@@ -37,7 +30,6 @@ export default function Home() {
   return (
     <QueryClientProvider client={queryClient}>
       <Main />
-      <Footer />
     </QueryClientProvider>
   );
 }

@@ -15,7 +15,7 @@ export async function fetchVerse(chapterNumber: number, verseNumber: number) {
           fields: "text_uthmani,text_simple,translations",
           audio: "7", // Alafasy recitation
         },
-      }
+      },
     );
 
     const verse = verseResponse.data.verse;
