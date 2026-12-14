@@ -1,30 +1,17 @@
 import { queryOptions } from "@tanstack/react-query";
-import { ALL_VERSES, CHAPTER_NAMES } from "@/lib/verses-data";
-import { fetchVerse } from "@/lib/api";
-import { VerseData } from "@/lib/types";
+import { MANZIL_VERSES } from "@/lib/manzil";
+import { quranComSource, type VerseSource } from "@/lib/quran/verse-source";
+import { toVerseData } from "@/lib/quran/to-verse-data";
 
-export const getVersesQueryOptions = () =>
+/** Loads every ayah of the Manzil, in recital order, from `source`. */
+export const getVersesQueryOptions = (source: VerseSource = quranComSource) =>
   queryOptions({
-    queryKey: ["verses", ALL_VERSES],
+    queryKey: ["verses", MANZIL_VERSES],
     queryFn: () =>
       Promise.all(
-        ALL_VERSES.map(async (verseKey) => {
-          const [chapterNumber, verseNumber] = verseKey.split(":").map(Number);
-          const verse = await fetchVerse(chapterNumber, verseNumber);
-          const chapterInfo =
-            CHAPTER_NAMES[chapterNumber as keyof typeof CHAPTER_NAMES];
-
-          const data: VerseData = {
-            verse,
-            translation:
-              verse.translations?.[0]?.text || "Translation not available",
-            audioUrl: `https://verses.quran.com/${verse.audio?.url}`,
-            chapterName: chapterInfo?.simple || `Chapter ${chapterNumber}`,
-            chapterArabic: chapterInfo?.arabic || `السورة ${chapterNumber}`,
-          };
-
-          return data;
-        }),
+        MANZIL_VERSES.map(async (ref) =>
+          toVerseData(await source.getVerse(ref), ref),
+        ),
       ),
     staleTime: 1000 * 60 * 60,
   });

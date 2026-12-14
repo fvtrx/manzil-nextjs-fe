@@ -1,124 +1,175 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { VerseCard } from "./VerseCard";
-import { ProgressIndicator } from "./ProgressIndicator";
-import { useVerseStore } from "@/store/verse-store";
-import { Skeleton } from "@/components/ui/skeleton";
-import HeroTitle from "./HeroTitle";
-import { getVersesQueryOptions } from "@/query/getVersesQueryOptions";
-import { useMobileDetection } from "@/hooks/verse-card/useMobileDetection";
+import { findGroupIndex } from "@/lib/surahs";
+import { cn } from "@/lib/utils";
+import { useReaderStore } from "@/store/reader-store";
+import { useAudioStore } from "@/store/audio-store";
+import { useManzilVerses } from "@/hooks/useManzilVerses";
+import { useSurahNavigation } from "@/hooks/useSurahNavigation";
+import { useSurahSwipe } from "@/hooks/useSurahSwipe";
+import { useResumePosition } from "@/hooks/useResumePosition";
+import { useScrollToCurrentAyah } from "@/hooks/useScrollToCurrentAyah";
+import { useKeyboardNavigation } from "@/hooks/useKeyboardNavigation";
+import { ReaderHeader } from "./reader/ReaderHeader";
+import { SurahRail } from "./reader/SurahRail";
+import { SurahGroupCard } from "./reader/SurahGroupCard";
+import { NextSurahButton } from "./reader/NextSurahButton";
+import { PlayerBar } from "./reader/PlayerBar";
+import { ResumeCard } from "./reader/ResumeCard";
+import { ReaderMessage, ReaderSkeleton } from "./reader/ReaderStates";
+import Footer from "./Footer";
 
+/** The Manzil reader: composes data, navigation and playback into one page. */
 export function Main() {
-  const { currentIndex, verses, setVerses } = useVerseStore();
-  const [_, setIsTransitioning] = useState(false);
+  const verses = useReaderStore((s) => s.verses);
+  const currentIndex = useReaderStore((s) => s.currentIndex);
+  const goTo = useReaderStore((s) => s.goTo);
+  const next = useReaderStore((s) => s.next);
+  const previous = useReaderStore((s) => s.previous);
+  // Select only the flags Main needs, so playback ticks don't re-render it.
+  const isPlaying = useAudioStore((s) => s.audioState.isPlaying);
+  const isFinished = useAudioStore((s) => s.audioState.isFinished);
 
+  const { isLoading, error, refetch } = useManzilVerses();
   const {
-    data: versesData,
-    isLoading,
-    error,
-  } = useQuery(getVersesQueryOptions());
+    groups,
+    groupIndex,
+    group,
+    nextGroup,
+    canNext,
+    canPrevious,
+    goToGroup,
+  } = useSurahNavigation(verses, currentIndex, goTo);
 
-  useEffect(() => {
-    if (versesData) {
-      setVerses(versesData);
-    }
-  }, [versesData, setVerses]);
+  const { savedIndex, dismiss } = useResumePosition(
+    currentIndex,
+    verses.length,
+    isFinished,
+  );
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-emerald-50 to-amber-50 pt-24 pb-8 px-4">
-        <ProgressIndicator />
-        <div className="max-w-2xl mx-auto space-y-6">
-          <Skeleton className="h-96 w-full rounded-lg" />
-          <div className="text-center">
-            <Skeleton className="h-4 w-48 mx-auto mb-2" />
-            <Skeleton className="h-8 w-32 mx-auto" />
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const swipeRef = useSurahSwipe<HTMLDivElement>({
+    enabled: !isLoading && !error && Boolean(group),
+    canNext,
+    canPrevious,
+    onNext: () => goToGroup(groupIndex + 1),
+    onPrevious: () => goToGroup(groupIndex - 1),
+  });
+
+  useScrollToCurrentAyah(currentIndex, groupIndex, group?.chapter);
+  useKeyboardNavigation(next, previous);
+
+  if (isLoading) return <ReaderSkeleton />;
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-emerald-50 to-amber-50 flex items-center justify-center px-4">
-        <div className="text-center">
-          <h2 className="text-2xl font-semibold text-red-600 mb-2">
-            Error Loading Verses
-          </h2>
-          <p className="text-red-500">Please try refreshing the page.</p>
-        </div>
-      </div>
+      <ReaderMessage
+        title="Ayat tidak dapat dimuatkan"
+        action={{ label: "Cuba lagi", onClick: () => refetch() }}
+      >
+        Semak sambungan internet anda, kemudian cuba lagi.
+      </ReaderMessage>
     );
   }
 
-  if (verses.length === 0) {
+  if (verses.length === 0 || !group) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-emerald-50 to-amber-50 flex items-center justify-center px-4">
-        <div className="text-center">
-          <h2 className="text-2xl font-semibold text-emerald-600 mb-2">
-            No Verses Found
-          </h2>
-          <p className="text-emerald-500">Please try again.</p>
-        </div>
-      </div>
+      <ReaderMessage
+        title="Tiada ayat ditemui"
+        action={{ label: "Muat semula", onClick: () => refetch() }}
+      >
+        Senarai ayat Manzil kosong buat masa ini. Sila muat semula halaman.
+      </ReaderMessage>
     );
   }
 
-  // Show only the current verse card (and next one for stacking effect on mobile)
-  const visibleVerses = verses.slice(currentIndex, currentIndex + 1);
+  const currentVerse = verses[currentIndex];
+  const savedGroup =
+    savedIndex !== null ? groups[findGroupIndex(groups, savedIndex)] : null;
+  const showResume =
+    savedIndex !== null && savedGroup && currentIndex === 0 && !isPlaying;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 to-amber-50 py-16 px-4">
-      <ProgressIndicator />
+    <div
+      className="min-h-[100dvh] bg-ground"
+      style={{ ["--surah" as string]: group.color }}
+    >
+      <ReaderHeader
+        currentIndex={currentIndex}
+        totalVerses={verses.length}
+        groups={groups}
+        currentGroup={groupIndex}
+        onSelectGroup={goToGroup}
+      />
 
-      <div className="max-w-4xl mx-auto transition-all">
-        <HeroTitle />
-
-        {/* Mobile: Stacked layout with absolute positioning */}
-        <div className="block md:hidden">
-          <div className="relative h-auto min-h-[600px] z-0">
-            {visibleVerses.map((verse, index) => (
-              <VerseCard
-                key={`${verse.verse.id}-${currentIndex + index}`}
-                verse={verse}
-                isActive={index === 0}
-                stackIndex={index}
-                currentIndex={currentIndex + index}
-                totalVerses={verses.length}
-                onSwipeStart={() => setIsTransitioning(true)}
-                onSwipeEnd={() => setIsTransitioning(false)}
-              />
-            ))}
+      <div className="mx-auto max-w-[1032px] px-3 sm:px-6 lg:grid lg:grid-cols-[264px_minmax(0,680px)] lg:justify-between">
+        <aside className="hidden lg:block">
+          <div className="sticky top-[calc(var(--header-h)+1.5rem)] pt-6">
+            <SurahRail
+              groups={groups}
+              currentGroup={groupIndex}
+              onSelect={goToGroup}
+            />
           </div>
-        </div>
+        </aside>
 
-        {/* Desktop: Simple single card layout */}
-        <div className="hidden md:block">
-          <div className="relative min-h-[600px] z-0">
-            {visibleVerses.length > 0 && (
-              <VerseCard
-                verse={visibleVerses[0]}
-                isActive={true}
-                stackIndex={0}
-                currentIndex={currentIndex}
-                totalVerses={verses.length}
+        <main className="min-w-0">
+          <h1 className="sr-only">
+            Himpunan ayat suci Al-Quran sebagai penawar dan pelindung dari
+            segala kejahatan.
+          </h1>
+
+          {showResume && savedGroup && (
+            <div className="mb-3 mt-4 sm:mt-6">
+              <ResumeCard
+                surahName={savedGroup.name}
+                ayahNumber={verses[savedIndex].verse.verse_number}
+                surahColor={savedGroup.color}
+                onResume={() => {
+                  goTo(savedIndex);
+                  dismiss();
+                }}
+                onDismiss={dismiss}
               />
+            </div>
+          )}
+
+          <div
+            ref={swipeRef}
+            className={cn(
+              "touch-pan-y will-change-transform",
+              !showResume && "mt-4 sm:mt-6",
             )}
+          >
+            <SurahGroupCard
+              key={group.chapter}
+              group={group}
+              groupNumber={groupIndex + 1}
+              totalGroups={groups.length}
+              currentIndex={currentIndex}
+              isPlaying={isPlaying}
+              onSelectAyah={goTo}
+            />
           </div>
-        </div>
 
-        {/* Navigation Hint */}
-        <div className="text-center mt-6 text-sm text-emerald-500">
-          <p className="font-bold">For mobile devices:</p>
-          <p>Swipe left for next verse • Swipe right for previous verse</p>
-          <p className="mt-4">
-            Verse {currentIndex + 1} of {verses.length}
-          </p>
-        </div>
+          {nextGroup && (
+            <NextSurahButton
+              surahName={nextGroup.name}
+              onClick={() => goToGroup(groupIndex + 1)}
+            />
+          )}
+
+          <Footer />
+        </main>
       </div>
+
+      {currentVerse && (
+        <PlayerBar
+          verse={currentVerse}
+          currentIndex={currentIndex}
+          totalVerses={verses.length}
+          surahColor={group.color}
+        />
+      )}
     </div>
   );
 }

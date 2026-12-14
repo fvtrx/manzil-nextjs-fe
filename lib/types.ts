@@ -19,23 +19,15 @@ export interface Translation {
   resource_id?: number;
 }
 
-export interface Chapter {
-  id: number;
-  name_simple: string;
-  name_arabic: string;
-  verses_count: number;
-}
-
-export interface Audio {
-  url: string;
-  duration?: number;
-}
-
 export interface AudioState {
   isPlaying: boolean;
   isLoading: boolean;
   currentTime: number;
   duration: number;
+  /** The current ayah's audio failed to load or play. */
+  hasError: boolean;
+  /** The last ayah finished playing: the recital is complete. */
+  isFinished: boolean;
 }
 
 export interface VerseData {
